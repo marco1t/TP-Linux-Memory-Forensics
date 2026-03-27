@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{a4paper, margin=2cm}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{graphicx}
+
+\definecolor{primary}{RGB}{31, 97, 141}
+\definecolor{secondary}{RGB}{41, 128, 185}
+\definecolor{bgcode}{RGB}{245, 247, 249}
+
+\tcbset{
+  colback=bgcode,
+  colframe=primary,
+  boxrule=0.5pt,
+  arc=2pt,
+  fonttitle=\bfseries
+}
+
+\title{\textbf{Rapport d'Investigation Numérique - Scénario Réseau (TP 5)}}
+\author{Roulem Baitiche}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Introduction}
+Dans ce document, je présente mon rapport d'investigation concernant le harcèlement subi par Lily Tuckrige, enseignante du cours CHEM109 à la Nitroba State University. Une capture réseau (\texttt{nitroba.pcap}) a été réalisée sur un port Ethernet du dortoir (IP : 140.247.62.34) depuis lequel les e-mails malveillants ont été envoyés.
+
+Afin d'identifier le coupable parmi les onze étudiants de la classe, j'ai développé et exécuté des scripts d'analyse de paquets (en Python via les bibliothèques \texttt{dpkt} et \textit{expressions régulières}) pour fouiller en grande vitesse la capture de 56 Mo. Le code source de cette investigation est d'ailleurs en ligne sur mon dépôt GitHub : \\
+\url{https://github.com/marco1t/TP-Linux-Memory-Forensics}
+
+\section*{Déroulé de l'Investigation}
+
+\subsection*{1. Identification du trafic malveillant}
+Mon premier objectif a été de cibler le paquet responsable de l'envoi du message de harcèlement. L'enseignante ayant précisé que le message a été affiché et détruit via le site \texttt{willselfdestruct.com}, j'ai programmé mon script pour filtrer toutes les requêtes \texttt{HTTP POST} destinées à ce domaine.
+
+\begin{tcolorbox}[title=Preuve : Ciblage de la requête HTTP malveillante]
+\begin{verbatim}
+[1216706664.3117] Found willselfdestruct.com POST from IP 192.168.15.4
+   MAC Address: 00:17:f2:e2:c0:ce
+   Payload: POST /secure/submit HTTP/1.1
+Accept: image/gif, image/jpeg, application/x-shockwave-flash, */*
+Referer: http://www.willselfdestruct.com/secure/submit
+\end{verbatim}
+\end{tcolorbox}
+J'ai identifié que l'IP locale (derrière le routeur Wi-Fi du dortoir) effectuant cet envoi était \texttt{192.168.15.4}, et que son Adresse MAC était \texttt{00:17:f2:e2:c0:ce}. Précédemment, depuis cette même adresse MAC, une tentative d'envoi similaire à \texttt{lilytuckrige@yahoo.com} a été effectuée via \texttt{sendanonymousemail.net}.
+
+\subsection*{2. Corrélation de l'identité de l'attaquant}
+Sachant que l'adresse MAC \texttt{00:17:f2:e2:c0:ce} est propre à la carte réseau physique de l'ordinateur de l'attaquant, j'ai cherché dans le même fichier pcap toutes les requêtes émanant de ce même ordinateur pour trouver des connexions liées à son identité véritable. L'attaquant lisait simultanément sa messagerie \texttt{Gmail} en clair (HTTP). 
+
+M'appuyant sur cette vulnérabilité, mon script a extrait les paramètres d'authentification pour cibler son adresse e-mail personnelle liée aux sessions \texttt{mail.google.com}.
+
+\begin{tcolorbox}[title=Preuve : Fuite de l'adresse Gmail dans la requête GET/POST]
+\begin{verbatim}
+Emails found in POST: ['jcoachj@gmail.com']
+[1216706465.633718] HTTP Request to Host: mail.google.com
+POST /mail/channel/bind?at=xn3j32oktf2a0q6o[...] HTTP/1.1
+Accept: */*
+Referer: http://mail.google.com/mail/?ui=1&view=page&name=js...
+\end{verbatim}
+\end{tcolorbox}
+L'adresse email retrouvée est \textbf{\texttt{jcoachj@gmail.com}}.
+
+\section*{Conclusion}
+L'email \texttt{jcoachj@gmail.com} correspond explicitement à l'étudiant **Johnny Coach**, l'un des onze étudiants inscrits dans le groupe CHEM109 de Lily Tuckrige. 
+
+J'atteste par la présente analyse des trames réseaux que l'étudiant Johnny Coach est formellement responsable de l'envoi des courriels de harcèlement à l'enseignante.
+
+\end{document}

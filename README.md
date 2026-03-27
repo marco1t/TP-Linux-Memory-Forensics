@@ -25,4 +25,17 @@ Afin d'extraire l'IP exacte assignée à l'environnement, j'ai injecté une inst
 Select-String -Path "memory.vmsn" -Pattern '(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)' -AllMatches | % { $_.Matches } | % { $_.Value } | Sort-Object -Unique > vmsn_ips.txt
 ```
 
+---
+
+# Scripts d'Investigation Réseau - Capture PCAP (TP 5)
+
+Ce dossier contient également mes scripts créés pour analyser la capture Ethernet `nitroba.pcap` (56 Mo) lors du harcèlement de Mlle Tuckrige, de l'Université Nitroba.
+Puisque le logiciel Wireshark/tshark n'était pas disponible, j'ai codé des outils en Python permettant d'analyser les flux réseaux directement.
+
+1. **`pcap_search.py`** : Moteur de recherche brut recherchant la présence de chaînes de caractères (ex: les 11 noms des suspects) dans le trafic global.
+2. **`pcap_dpkt.py`** : Script d'analyse de trames via la librairie tierce `dpkt`. Ce script m'a permis d'isoler la trame HTTP `POST` envoyée au site `willselfdestruct.com` et surtout, de remonter à **l'adresse MAC de l'expéditeur** (00:17:f2:e2:c0:ce). 
+3. **`pcap_extract.py`** : Script final interceptant la session HTTP (messagerie `mail.google.com`) ciblée sur l'adresse MAC du pirate pour lire le texte non chiffré des requêtes POST et extraire de facto l'adresse e-mail personnelle de l'attaquant : **jcoachj@gmail.com**, qui désigne formellement **Johnny Coach**.
+
+Le rapport final généré avec LaTeX (`report_tp5.pdf`) détaille l'ensemble des preuves de mon investigation.
+
 Auteur : Roulem Baitiche
