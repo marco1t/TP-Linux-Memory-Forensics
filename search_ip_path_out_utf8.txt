@@ -1,0 +1,26 @@
+﻿--- Results for b'/nettstat' ---
+b'/usr/bin/nettstat/usr/bin/nettstat\x0f\x80\xf6gc\xf3d\x01\x98\xf6gc\xf3d'
+b'(root) CMD (/usr/bin/nettstat)\x01Iz\xfc\x07+\x9eA(\xc2\xe0\xf0\xbc@\xf6\xbc\x01_PID=6421\x01'
+b'hPWD=/root/usr/bin/nettstatnew kb,Oa(c,(k,h)=>{var l=g;const m=l.m++'
+b'B\x05amd64H\xae&R\x11/usr/bin/nettstatZ\x17wg://64.23.144.215:8443b\x1dLinux LiWS01 6.5.0-41-generich\x80\xb0\x9d\xc2\xdf\x01\x82\x01$25adb6d6-653b-4509-80ed-d'
+b'/usr/bin/nettstatHOME=/rootLOGNAME=rootPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:'
+b'd all zeros/usr/bin/nettstat zeroswg://64.23.144.215:8443EST5EDT,M3.2.0,M11.1.0wg://64.23.144.215:8443\x10\x16\x1a\x11\n\x01b\x18\x07 \x07@'
+b'/bin/sh -c /usr/bin/nettstatrvi0\x11\x10/usr/lib/snapd/snap-update-ns'
+b'(root) CMD (/usr/bin/nettstat)\nJul  3 16:00:39 LiWS01 rtkit-daemon[1141]: Supervising 8 threads of 6 processes of 1 user'
+b'\xf3d/usr/bin/nettstat\xd8\xf6gc\xf3d\xd8\xf6gc\xf3d\xd8?\xd5\x8b\xfd\x7f\xe3?\xd5\x8b\xfd\x7fQ?\xd5\x8b\xfd\x7f\xb9?\xd5\x8b\xfd\x7f\xca?\xd5\x8b\xfd\x7f\xb0\xd3\x07e'
+b'tstat/usr/bin/nettstat\x0f\x80\xf6gc\xf3d\x01\x98\xf6gc\xf3d/usr/bin/nettstat'
+b' * * * * /usr/bin/nettstatoot test -e /run/systemd/system || SERVICE_MODE=1 /sbin/e2scrub_all -A -ru/e2fsprogs/e2sc'
+b'=/bin/sh -c /usr/bin/nettstat\x01k\x84;k\x80lZ\x1b\xec\x80\xf1\xbc@\xf6\xbc\x01_SOURCE_REALTIME_TIMESTA'
+b'd\n0 * * * * /usr/bin/nettstat\n'
+b'/usr/bin/nettstat'
+b'!/usr/bin/nettstat\x01\x0c\xe0\xac\x81\xff"v\xa0\xcf\x9c\xee&\\'
+b'/bin/sh-c/usr/bin/nettstatPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/ga'
+b'\xe3LOL\xc0\xbe\x16\xa9it-daemonin/nettstat!system.sliceurrent!udisks2.serviceurrentQ \xa0\xbcp\xeba ?\xbcp\xeba'
+b'd\n0 * * * * /usr/bin/nettstat\nystemd Time Synchronization,,,:/run/systemd:/usr/sbin/nologin\nsyslog:x:104:111::/home/sysl'
+b'!/usr/bin/nettstat\x91\x01\x02\xe0\xbb\x9d\xee&\\\xa0\xbb\x9d\xee&\\\xc0\xbb\x9d\xee&\\\xf0\xbc\x9d\xee'
+--- Results for b'inet 192.168.' ---
+--- Results for b'inet 10.' ---
+--- Results for b'inet 172.' ---
+--- Results for b'inet addr:19' ---
+--- Results for b'inet addr:10' ---
+--- Results for b'inet addr:172' ---
